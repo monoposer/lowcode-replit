@@ -1,91 +1,335 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Replit 风格：深色主题 + IDE 布局 */
+
+.view-visible { display: flex !important; }
+.view-hidden { display: none !important; }
+
 :root {
-  --primary: #3b82f6;
-  --primary-10: rgba(59, 130, 246, 0.1);
-  --foreground: #0f172a;
-  --background: #ffffff;
-  --muted-foreground: #64748b;
-  --destructive: #ef4444;
-  --destructive-10: rgba(239, 68, 68, 0.1);
-  --border: #e2e8f0;
-  --radius: 0.5rem;
+  /* Replit 式语义色 */
+  --replit-bg: #1c1c1c;
+  --replit-bg-elevated: #252526;
+  --replit-bg-hover: #2d2d30;
+  --replit-foreground: #cccccc;
+  --replit-foreground-muted: #858585;
+  --replit-outline: #3c3c3c;
+  --replit-primary: #0fbd8c;
+  --replit-primary-hover: #0da87a;
+  --replit-positive: #0fbd8c;
+  --replit-negative: #f48771;
+  --replit-border: #3c3c3c;
+  /* 编辑器（与主界面统一） */
+  --editor-bg: #1e1e1e;
+  --editor-fg: #d4d4d4;
+  --editor-border: #333;
 }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: var(--foreground);
-  background-color: var(--background);
+  background: var(--replit-bg);
+  color: var(--replit-foreground);
 }
-.min-h-screen { min-height: 100vh; }
-.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--from), var(--to)); }
-.from-primary-10 { --from: var(--primary-10); }
-.to-background { --to: var(--background); }
-.flex { display: flex; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.px-4 { padding-left: 1rem; padding-right: 1rem; }
-.sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-.lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
-.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-.max-w-6xl { max-width: 72rem; }
-.mx-auto { margin-left: auto; margin-right: auto; }
-.mb-4 { margin-bottom: 1rem; }
-.card {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+
+/* ---------- 列表视图（Replit 首页风格） ---------- */
+#listView .app-header-replit {
+  background: var(--replit-bg-elevated);
+  border-bottom: 1px solid var(--replit-outline);
 }
-.card-header { padding: 1.5rem 1.5rem 0 1.5rem; }
-.card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
-.card-description { color: var(--muted-foreground); font-size: 0.875rem; margin-bottom: 1rem; }
-.card-content { padding: 1.5rem; }
-.space-y-6 > * + * { margin-top: 1.5rem; }
-.space-y-2 > * + * { margin-top: 0.5rem; }
-.label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
-.input {
-  display: block; width: 100%;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+#listView .app-header-replit .logo,
+#listView .app-header-replit .tagline { color: var(--replit-foreground); }
+#listView .app-header-replit .tagline { color: var(--replit-foreground-muted); }
+#listView .btn-replit-primary {
+  background: var(--replit-primary);
+  border: none;
+  color: #0d1117;
+  font-weight: 600;
 }
-.input:focus { outline: none; border-color: var(--primary); }
-.button {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500;
-  border-radius: var(--radius); border: none;
-  background: var(--primary); color: white; cursor: pointer;
+#listView .btn-replit-primary:hover {
+  background: var(--replit-primary-hover);
+  color: #0d1117;
 }
-.button:hover:not(:disabled) { background: #2563eb; }
-.button-secondary { background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
-.button-secondary:hover { background: #f8fafc; border-color: var(--primary); }
-.error-message { background: var(--destructive-10); border: 1px solid var(--destructive); color: var(--destructive); padding: 0.75rem; border-radius: var(--radius); font-size: 0.875rem; }
-.success-message { background: var(--primary-10); border: 1px solid var(--primary); color: var(--primary); padding: 0.75rem; border-radius: var(--radius); font-size: 0.875rem; }
-.text-muted-foreground { color: var(--muted-foreground); }
-.text-xs { font-size: 0.75rem; }
-.modal {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 1000; padding: 1rem;
+
+#listView main {
+  background: var(--replit-bg);
 }
-.modal-content {
-  background: var(--background); border-radius: var(--radius);
-  max-width: 28rem; width: 100%; padding: 1.5rem;
+#listView .section-title-replit {
+  color: var(--replit-foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
-.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-.modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted-foreground); }
-.gap-4 { gap: 1rem; }
-.flex-1 { flex: 1 1 0%; }
-.editor-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-@media (max-width: 900px) { .editor-layout { grid-template-columns: 1fr; } }
-.editor-panel { display: flex; flex-direction: column; min-height: 200px; }
-.editor-panel label { font-weight: 600; margin-bottom: 0.5rem; }
-.editor-panel textarea { flex: 1; min-height: 120px; font-family: ui-monospace, monospace; font-size: 13px; resize: vertical; }
-.toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
-.project-list { list-style: none; padding: 0; margin: 0; }
-.project-list li { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.5rem; }
-.project-list li:hover { background: var(--primary-10); }
-.project-list .btn-group { display: flex; gap: 0.5rem; }
-.text-sm { font-size: 0.875rem; }
+#listView .loading-state-replit {
+  color: var(--replit-foreground-muted);
+}
+
+/* 应用卡片：Replit 式深色卡片 */
+#listView .card-replit {
+  background: var(--replit-bg-elevated);
+  border: 1px solid var(--replit-border);
+  border-radius: 8px;
+  transition: border-color 0.15s, background 0.15s;
+}
+#listView .card-replit:hover {
+  background: var(--replit-bg-hover);
+  border-color: var(--replit-foreground-muted);
+}
+#listView .card-replit .card-title-replit {
+  color: var(--replit-foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+#listView .card-replit .btn-replit-outline {
+  border: 1px solid var(--replit-outline);
+  color: var(--replit-foreground);
+  background: transparent;
+  font-size: 0.8125rem;
+}
+#listView .card-replit .btn-replit-outline:hover {
+  background: var(--replit-bg-hover);
+  border-color: var(--replit-foreground-muted);
+  color: var(--replit-foreground);
+}
+#listView .card-replit .btn-replit-fill {
+  background: var(--replit-primary);
+  border: none;
+  color: #0d1117;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+#listView .card-replit .btn-replit-fill:hover {
+  background: var(--replit-primary-hover);
+  color: #0d1117;
+}
+
+/* 空状态 */
+#listView .empty-state-replit .empty-icon-replit {
+  color: var(--replit-foreground-muted);
+  font-size: 2.5rem;
+  opacity: 0.7;
+}
+#listView .empty-state-replit p { color: var(--replit-foreground-muted); }
+#listView .empty-state-replit .btn-replit-primary { margin-top: 1rem; }
+
+/* Alert 在深色背景下的覆盖 */
+#listView .alert-replit-danger {
+  background: rgba(244, 135, 113, 0.12);
+  border: 1px solid var(--replit-negative);
+  color: #f48771;
+}
+#listView .alert-replit-success {
+  background: rgba(15, 189, 140, 0.12);
+  border: 1px solid var(--replit-primary);
+  color: var(--replit-primary);
+}
+#listView .alert .btn-close { filter: invert(1); opacity: 0.8; }
+
+/* ---------- 编辑器视图（Replit IDE 风格） ---------- */
+#editorView .editor-header {
+  background: var(--replit-bg-elevated);
+  border-bottom: 1px solid var(--replit-outline);
+}
+#editorView .editor-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+#editorView .editor-back {
+  color: var(--replit-foreground-muted);
+  font-size: 0.8125rem;
+  padding: 0.25rem 0;
+}
+#editorView .editor-back:hover { color: var(--replit-primary); }
+#editorView .editor-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--replit-foreground-muted);
+  min-width: 0;
+}
+#editorView .editor-filename {
+  color: var(--replit-foreground);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#editorView .editor-toolbar {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+#editorView .editor-btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#editorView .editor-btn-secondary {
+  background: transparent;
+  color: var(--replit-foreground);
+  border: 1px solid var(--replit-outline);
+}
+#editorView .editor-btn-secondary:hover {
+  background: var(--replit-bg-hover);
+  border-color: var(--replit-foreground-muted);
+}
+#editorView .editor-btn-run {
+  background: var(--replit-positive);
+  color: #0d1117;
+}
+#editorView .editor-btn-run:hover { filter: brightness(1.08); color: #0d1117; }
+
+/* 文件 Tab 栏（Replit 式） */
+#editorView .editor-file-tabs {
+  display: flex;
+  align-items: stretch;
+  background: var(--replit-bg-elevated);
+  border-bottom: 1px solid var(--editor-border);
+  padding: 0 0.5rem 0 0;
+  gap: 0;
+  min-height: 36px;
+}
+#editorView .editor-file-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--replit-foreground-muted);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--replit-outline);
+  cursor: pointer;
+  margin-bottom: -1px;
+  border-radius: 0;
+  min-width: 0;
+}
+#editorView .editor-file-tab:hover {
+  color: var(--replit-foreground);
+  background: var(--replit-bg-hover);
+}
+#editorView .editor-file-tab.active {
+  background: var(--editor-bg);
+  color: var(--replit-foreground);
+  border-bottom: 1px solid var(--editor-bg);
+  padding-bottom: 1px;
+}
+#editorView .editor-file-tab-icon {
+  font-size: 0.625rem;
+  opacity: 0.7;
+}
+#editorView .editor-file-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+#editorView .editor-main { background: var(--editor-bg); }
+#editorView .editor-panels { flex: 1; display: flex; min-height: 0; }
+#editorView .editor-panel {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+#editorView .editor-panel.active { display: flex; }
+#editorView .editor-panel-head {
+  padding: 0.35rem 1rem;
+  font-size: 0.75rem;
+  color: var(--replit-foreground-muted);
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--editor-border);
+  flex-shrink: 0;
+}
+#editorView .editor-panel-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+#editorView .editor-textarea {
+  flex: 1;
+  min-height: 180px;
+  width: 100%;
+  padding: 1rem 1rem 2rem;
+  font-family: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+  border: none;
+  resize: none;
+  outline: none;
+  display: block;
+}
+
+/* 大屏：三栏并排，每栏带标题 */
+@media (min-width: 900px) {
+  #editorView .editor-file-tabs { display: none !important; }
+  #editorView .editor-panels { flex-direction: row; }
+  #editorView .editor-panel {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    border-right: 1px solid var(--editor-border);
+    min-width: 0;
+  }
+  #editorView .editor-panel:last-child { border-right: none; }
+  #editorView .editor-file-tab-label { max-width: 90px; }
+}
+@media (max-width: 899px) {
+  #editorView .editor-panel { display: none; }
+  #editorView .editor-panel.active { display: flex; }
+  #editorView .editor-file-tab-label { max-width: 100px; }
+}
+
+/* ---------- Modal 深色 ---------- */
+.modal-content-replit {
+  background: var(--replit-bg-elevated);
+  border: 1px solid var(--replit-outline);
+  color: var(--replit-foreground);
+}
+.modal-content-replit .modal-header {
+  border-bottom-color: var(--replit-outline);
+}
+.modal-content-replit .modal-footer {
+  border-top-color: var(--replit-outline);
+}
+.modal-content-replit .form-control,
+.modal-content-replit .form-control:focus {
+  background: var(--replit-bg);
+  border-color: var(--replit-outline);
+  color: var(--replit-foreground);
+}
+.modal-content-replit .form-label,
+.modal-content-replit .form-text { color: var(--replit-foreground-muted); }
+.modal-content-replit .btn-close { filter: invert(1); opacity: 0.7; }
+.modal-content-replit .modal-title { color: var(--replit-foreground); }
+.modal-content-replit .btn-secondary {
+  background: var(--replit-bg-hover);
+  border-color: var(--replit-outline);
+  color: var(--replit-foreground);
+}
+.modal-content-replit .btn-primary {
+  background: var(--replit-primary);
+  border: none;
+  color: #0d1117;
+}
+
+/* Toast */
+.toast-container { z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+.toast { padding: 0.75rem 1.25rem; border-radius: 8px; font-size: 0.875rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); animation: toastIn 0.25s ease; }
+.toast.success { background: var(--replit-positive); color: #0d1117; }
+.toast.error { background: var(--replit-negative); color: #0d1117; }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#errorMessage.show .message-text,
+#successMessage.show .message-text { display: inline; }

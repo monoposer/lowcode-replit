@@ -3,88 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>静态页面托管 - 项目编辑器</title>
+  <title>静态页面托管 - 应用编辑器</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .button-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
-    .button-secondary:hover { background: var(--primary-10); }
-  </style>
 </head>
 <body>
-  <div class="min-h-screen bg-gradient-to-b from-primary-10 to-background px-4 sm:px-6 lg:px-8 py-8">
-    <div class="max-w-6xl mx-auto">
-      <div id="errorMessage" class="error-message mb-4" style="display: none;"></div>
-      <div id="successMessage" class="success-message mb-4" style="display: none;"></div>
+  <div id="toastContainer" class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" aria-live="polite"></div>
 
-      <div id="listView" class="card">
-        <div class="card-header">
-          <h3 class="card-title">静态页面项目</h3>
-          <p class="card-description">基于 MinIO 预签名 URL 的静态页面托管，无需独立后端。</p>
-          <div class="toolbar">
-            <button type="button" id="btnNewProject" class="button">新建项目</button>
-            <span class="text-muted-foreground text-sm">或打开下方项目进行编辑</span>
+  <!-- 应用列表视图（Replit 风格深色） -->
+  <div id="listView" class="view view-visible d-flex flex-column min-vh-100">
+    <header class="app-header-replit">
+      <div class="container py-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h1 class="h5 mb-1 fw-bold logo">静态页面托管</h1>
+            <p class="tagline small mb-0">基于 MinIO 的静态应用托管，无需后端</p>
           </div>
-        </div>
-        <div class="card-content">
-          <div id="loadingProjects" class="text-muted-foreground">加载项目列表...</div>
-          <ul id="projectList" class="project-list" style="display: none;"></ul>
+          <button type="button" id="btnNewProject" class="btn btn-replit-primary btn-sm">新建应用</button>
         </div>
       </div>
+    </header>
+    <main class="container flex-grow-1 py-4">
+      <div id="errorMessage" class="alert alert-replit-danger alert-dismissible fade" role="alert" style="display: none;">
+        <span class="message-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+      </div>
+      <div id="successMessage" class="alert alert-replit-success alert-dismissible fade" role="status" style="display: none;">
+        <span class="message-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+      </div>
 
-      <div id="editorView" style="display: none;">
-        <div class="card mb-4">
-          <div class="card-header">
-            <div class="flex items-center justify-between">
-              <h3 class="card-title">编辑：<span id="editorProjectName"></span></h3>
-              <div class="toolbar">
-                <button type="button" id="btnSave" class="button">保存</button>
-                <a id="btnPreview" href="#" target="_blank" rel="noopener" class="button button-secondary">预览</a>
-                <button type="button" id="btnBack" class="button-secondary">返回列表</button>
-              </div>
-            </div>
+      <h2 class="section-title-replit mb-3">我的应用</h2>
+      <div id="loadingProjects" class="loading-state-replit text-center py-5">加载中…</div>
+      <ul id="projectList" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 list-unstyled mb-0" style="display: none;"></ul>
+      <div id="emptyState" class="empty-state-replit text-center py-5" style="display: none;">
+        <div class="empty-icon-replit mb-3">◇</div>
+        <p class="mb-1">暂无应用</p>
+        <p class="small mb-3">点击「新建应用」创建第一个静态页面</p>
+        <button type="button" class="btn btn-replit-primary btn-sm" data-action="new">新建应用</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 编辑器视图（Replit IDE 风格） -->
+  <div id="editorView" class="view view-hidden d-flex flex-column min-vh-100">
+    <header class="editor-header sticky-top">
+      <div class="editor-header-inner">
+        <a href="#" id="btnBack" class="editor-back text-decoration-none">应用列表</a>
+        <span class="editor-breadcrumb">
+          <span id="editorProjectName" class="editor-filename"></span>
+        </span>
+        <div class="editor-toolbar">
+          <button type="button" id="btnSave" class="editor-btn editor-btn-secondary">保存</button>
+          <a id="btnPreview" href="#" target="_blank" rel="noopener" class="editor-btn editor-btn-run">预览</a>
+        </div>
+      </div>
+    </header>
+    <div class="editor-file-tabs" role="tablist">
+      <button type="button" class="editor-file-tab active" data-tab="html" role="tab" title="index.html">
+        <span class="editor-file-tab-icon">◇</span>
+        <span class="editor-file-tab-label">index.html</span>
+      </button>
+      <button type="button" class="editor-file-tab" data-tab="css" role="tab" title="style.css">
+        <span class="editor-file-tab-icon">◇</span>
+        <span class="editor-file-tab-label">style.css</span>
+      </button>
+      <button type="button" class="editor-file-tab" data-tab="js" role="tab" title="script.js">
+        <span class="editor-file-tab-icon">◇</span>
+        <span class="editor-file-tab-label">script.js</span>
+      </button>
+    </div>
+    <main class="editor-main flex-grow-1 d-flex flex-column min-h-0">
+      <div class="editor-panels flex-grow-1 d-flex min-h-0">
+        <div class="editor-panel active" id="panel-html" role="tabpanel">
+          <div class="editor-panel-head">index.html</div>
+          <div class="editor-panel-body">
+            <textarea id="editHtml" class="editor-textarea" placeholder="<div>页面内容</div>" spellcheck="false"></textarea>
           </div>
         </div>
-        <div class="card">
-          <div class="card-content">
-            <div class="editor-layout">
-              <div class="editor-panel">
-                <label>HTML</label>
-                <textarea id="editHtml" placeholder="&lt;div&gt;内容&lt;/div&gt;"></textarea>
-              </div>
-              <div class="editor-panel">
-                <label>CSS</label>
-                <textarea id="editCss" placeholder="body { }"></textarea>
-              </div>
-              <div class="editor-panel">
-                <label>JavaScript</label>
-                <textarea id="editJs" placeholder="// script"></textarea>
-              </div>
-            </div>
+        <div class="editor-panel" id="panel-css" role="tabpanel" hidden>
+          <div class="editor-panel-head">style.css</div>
+          <div class="editor-panel-body">
+            <textarea id="editCss" class="editor-textarea" placeholder="/* 样式 */" spellcheck="false"></textarea>
+          </div>
+        </div>
+        <div class="editor-panel" id="panel-js" role="tabpanel" hidden>
+          <div class="editor-panel-head">script.js</div>
+          <div class="editor-panel-body">
+            <textarea id="editJs" class="editor-textarea" placeholder="// 脚本" spellcheck="false"></textarea>
           </div>
         </div>
       </div>
+    </main>
+  </div>
 
-      <div id="newProjectModal" class="modal" style="display: none;">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="card-title">新建项目</h3>
-            <button type="button" class="modal-close" id="closeNewModal">&times;</button>
-          </div>
-          <form id="newProjectForm" class="space-y-6">
-            <div class="space-y-2">
-              <label for="newProjectName" class="label">项目名称 *</label>
-              <input id="newProjectName" type="text" required placeholder="例如：my-page" class="input" pattern="[a-zA-Z0-9_-]+" />
-              <p class="text-xs text-muted-foreground">仅允许字母、数字、下划线、连字符。</p>
-            </div>
-            <div class="flex gap-4">
-              <button type="submit" class="button flex-1">创建</button>
-              <button type="button" id="cancelNewBtn" class="button-secondary flex-1">取消</button>
-            </div>
+  <!-- 新建应用弹窗（深色 Modal） -->
+  <div class="modal fade" id="newProjectModal" tabindex="-1" aria-labelledby="newProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content modal-content-replit">
+        <div class="modal-header">
+          <h5 class="modal-title" id="newProjectModalLabel">新建应用</h5>
+          <button type="button" class="btn-close" id="closeNewModal" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <form id="newProjectForm">
+            <label for="newProjectName" class="form-label">应用名称 *</label>
+            <input type="text" class="form-control" id="newProjectName" required placeholder="例如：my-app" pattern="[a-zA-Z0-9_-]+" />
+            <p class="form-text">仅允许字母、数字、下划线、连字符</p>
           </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelNewBtn" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button type="submit" form="newProjectForm" class="btn btn-primary btn-sm">创建</button>
         </div>
       </div>
     </div>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>
