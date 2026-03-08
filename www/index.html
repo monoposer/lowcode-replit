@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>静态页面托管 - 项目编辑器</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .button-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .button-secondary:hover { background: var(--primary-10); }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen bg-gradient-to-b from-primary-10 to-background px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-6xl mx-auto">
+      <div id="errorMessage" class="error-message mb-4" style="display: none;"></div>
+      <div id="successMessage" class="success-message mb-4" style="display: none;"></div>
+
+      <div id="listView" class="card">
+        <div class="card-header">
+          <h3 class="card-title">静态页面项目</h3>
+          <p class="card-description">基于 MinIO 预签名 URL 的静态页面托管，无需独立后端。</p>
+          <div class="toolbar">
+            <button type="button" id="btnNewProject" class="button">新建项目</button>
+            <span class="text-muted-foreground text-sm">或打开下方项目进行编辑</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div id="loadingProjects" class="text-muted-foreground">加载项目列表...</div>
+          <ul id="projectList" class="project-list" style="display: none;"></ul>
+        </div>
+      </div>
+
+      <div id="editorView" style="display: none;">
+        <div class="card mb-4">
+          <div class="card-header">
+            <div class="flex items-center justify-between">
+              <h3 class="card-title">编辑：<span id="editorProjectName"></span></h3>
+              <div class="toolbar">
+                <button type="button" id="btnSave" class="button">保存</button>
+                <a id="btnPreview" href="#" target="_blank" rel="noopener" class="button button-secondary">预览</a>
+                <button type="button" id="btnBack" class="button-secondary">返回列表</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="editor-layout">
+              <div class="editor-panel">
+                <label>HTML</label>
+                <textarea id="editHtml" placeholder="&lt;div&gt;内容&lt;/div&gt;"></textarea>
+              </div>
+              <div class="editor-panel">
+                <label>CSS</label>
+                <textarea id="editCss" placeholder="body { }"></textarea>
+              </div>
+              <div class="editor-panel">
+                <label>JavaScript</label>
+                <textarea id="editJs" placeholder="// script"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="newProjectModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 class="card-title">新建项目</h3>
+            <button type="button" class="modal-close" id="closeNewModal">&times;</button>
+          </div>
+          <form id="newProjectForm" class="space-y-6">
+            <div class="space-y-2">
+              <label for="newProjectName" class="label">项目名称 *</label>
+              <input id="newProjectName" type="text" required placeholder="例如：my-page" class="input" pattern="[a-zA-Z0-9_-]+" />
+              <p class="text-xs text-muted-foreground">仅允许字母、数字、下划线、连字符。</p>
+            </div>
+            <div class="flex gap-4">
+              <button type="submit" class="button flex-1">创建</button>
+              <button type="button" id="cancelNewBtn" class="button-secondary flex-1">取消</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="editor.js"></script>
+</body>
+</html>

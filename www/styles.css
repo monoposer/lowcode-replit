@@ -1,0 +1,91 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #3b82f6;
+  --primary-10: rgba(59, 130, 246, 0.1);
+  --foreground: #0f172a;
+  --background: #ffffff;
+  --muted-foreground: #64748b;
+  --destructive: #ef4444;
+  --destructive-10: rgba(239, 68, 68, 0.1);
+  --border: #e2e8f0;
+  --radius: 0.5rem;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--foreground);
+  background-color: var(--background);
+}
+.min-h-screen { min-height: 100vh; }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--from), var(--to)); }
+.from-primary-10 { --from: var(--primary-10); }
+.to-background { --to: var(--background); }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.max-w-6xl { max-width: 72rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mb-4 { margin-bottom: 1rem; }
+.card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+.card-header { padding: 1.5rem 1.5rem 0 1.5rem; }
+.card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.card-description { color: var(--muted-foreground); font-size: 0.875rem; margin-bottom: 1rem; }
+.card-content { padding: 1.5rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+.input {
+  display: block; width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.input:focus { outline: none; border-color: var(--primary); }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500;
+  border-radius: var(--radius); border: none;
+  background: var(--primary); color: white; cursor: pointer;
+}
+.button:hover:not(:disabled) { background: #2563eb; }
+.button-secondary { background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
+.button-secondary:hover { background: #f8fafc; border-color: var(--primary); }
+.error-message { background: var(--destructive-10); border: 1px solid var(--destructive); color: var(--destructive); padding: 0.75rem; border-radius: var(--radius); font-size: 0.875rem; }
+.success-message { background: var(--primary-10); border: 1px solid var(--primary); color: var(--primary); padding: 0.75rem; border-radius: var(--radius); font-size: 0.875rem; }
+.text-muted-foreground { color: var(--muted-foreground); }
+.text-xs { font-size: 0.75rem; }
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 1rem;
+}
+.modal-content {
+  background: var(--background); border-radius: var(--radius);
+  max-width: 28rem; width: 100%; padding: 1.5rem;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted-foreground); }
+.gap-4 { gap: 1rem; }
+.flex-1 { flex: 1 1 0%; }
+.editor-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .editor-layout { grid-template-columns: 1fr; } }
+.editor-panel { display: flex; flex-direction: column; min-height: 200px; }
+.editor-panel label { font-weight: 600; margin-bottom: 0.5rem; }
+.editor-panel textarea { flex: 1; min-height: 120px; font-family: ui-monospace, monospace; font-size: 13px; resize: vertical; }
+.toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+.project-list { list-style: none; padding: 0; margin: 0; }
+.project-list li { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.5rem; }
+.project-list li:hover { background: var(--primary-10); }
+.project-list .btn-group { display: flex; gap: 0.5rem; }
+.text-sm { font-size: 0.875rem; }
